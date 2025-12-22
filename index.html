@@ -1,36 +1,64 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Monte Carlo Simulator</title>
+  <meta charset="UTF-8">
+  <title>Monte Carlo Retirement Simulator</title>
+  <style>
+    body { font-family: sans-serif; padding: 20px; max-width: 600px; margin: auto; }
+    input, button { margin: 5px 0; padding: 5px; }
+  </style>
 </head>
 <body>
   <h2>Monte Carlo Retirement Simulator</h2>
 
-  <input type="number" id="withdrawal" value="30000">
-  <button onclick="run()">Run</button>
+  <label>Annual Withdrawal ($):</label><br>
+  <input type="number" id="withdrawal" value="30000"><br>
+  <button onclick="runSimulation()">Run Simulation</button>
 
   <p id="result"></p>
 
   <script>
-    async function run() {
-      document.getElementById("result").textContent = "Running...";
+    // Function to generate standard normal random number (Box-Muller)
+    function randn() {
+      let u = 0, v = 0;
+      while(u === 0) u = Math.random();
+      while(v === 0) v = Math.random();
+      return Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v);
+    }
 
-      const res = await fetch(
-        "https://mc-api.onrender.com/run",
-        {
-          method: "POST",
-          headers: {"Content-Type": "application/json"},
-          body: JSON.stringify({
-            withdrawal: Number(
-              document.getElementById("withdrawal").value
-            )
-          })
+    function monteCarlo(withdrawal, nSims=3000) {
+      let failures = 0;
+
+      for (let i = 0; i < nSims; i++) {
+        let principal = 1_000_000;
+        let w = withdrawal;
+
+        for (let year = 0; year < 30; year++) {
+          const r = 0.08 + 0.18 * randn(); // random return
+          principal = principal * (1 + r) - w;
+
+          if (principal <= 0) {
+            failures++;
+            break;
+          }
+
+          w *= 1.02; // inflation adjustment
         }
-      );
+      }
 
-      const data = await res.json();
-      document.getElementById("result").textContent =
-        `Success Rate: ${data.success_rate.toFixed(2)}%`;
+      return (1 - failures / nSims) * 100;
+    }
+
+    async function runSimulation() {
+      const resultEl = document.getElementById("result");
+      resultEl.textContent = "Running...";
+
+      await new Promise(r => setTimeout(r, 10)); // ensures UI updates
+
+      const withdrawal = Number(document.getElementById("withdrawal").value);
+      const successRate = monteCarlo(withdrawal);
+
+      resultEl.textContent = `Success Rate: ${successRate.toFixed(2)}%`;
     }
   </script>
 </body>
