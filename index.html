@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Monte Carlo Simulator</title>
+</head>
+<body>
+  <h2>Monte Carlo Retirement Simulator</h2>
+
+  <input type="number" id="withdrawal" value="30000">
+  <button onclick="run()">Run</button>
+
+  <p id="result"></p>
+
+  <script>
+    async function run() {
+      document.getElementById("result").textContent = "Running...";
+
+      const res = await fetch(
+        "https://mc-api.onrender.com/run",
+        {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify({
+            withdrawal: Number(
+              document.getElementById("withdrawal").value
+            )
+          })
+        }
+      );
+
+      const data = await res.json();
+      document.getElementById("result").textContent =
+        `Success Rate: ${data.success_rate.toFixed(2)}%`;
+    }
+  </script>
+</body>
+</html>
