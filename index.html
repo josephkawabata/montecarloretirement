@@ -1,65 +1,148 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-  <meta charset="UTF-8">
-  <title>Monte Carlo Retirement Simulator</title>
-  <style>
-    body { font-family: sans-serif; padding: 20px; max-width: 600px; margin: auto; }
-    input, button { margin: 5px 0; padding: 5px; }
-  </style>
+  <title>Monte Carlo Simulator</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h2>Monte Carlo Retirement Simulator</h2>
 
-  <label>Annual Withdrawal ($):</label><br>
-  <input type="number" id="withdrawal" value="30000"><br>
-  <button onclick="runSimulation()">Run Simulation</button>
+  <div class="simulator-container">
+    <h2>Monte Carlo Retirement Simulator</h2>
 
-  <p id="result"></p>
+    <div class="input-group">
+      <label for="principal">Starting Principal:</label>
+      <div class="input-with-suffix">
+        <input type="text" id="principal" value="1,000,000" autocomplete="off">
+        <span class="input-suffix">$</span>
+      </div>
+    </div>
+    
+    <div class="input-group">
+      <label for="withdrawal">Starting Annual Withdrawal:</label>
+      <div class="input-with-suffix">
+        <input type="text" id="withdrawal" value="30,000" autocomplete="off">
+        <span class="input-suffix">$</span>
+      </div>
+    </div>     
 
-  <script>
-    // Function to generate standard normal random number (Box-Muller)
-    function randn() {
-      let u = 0, v = 0;
-      while(u === 0) u = Math.random();
-      while(v === 0) v = Math.random();
-      return Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v);
-    }
+    <div class="input-group">
+      <label for="years">Years of Retirement:</label>
+      <div class="input-with-suffix">
+        <input type="number" id="years" value="30" autocomplete="off">
+        <span class="input-suffix">&nbsp;</span> <!-- empty suffix to keep alignment -->
+      </div>
+    </div>    
 
-    function monteCarlo(withdrawal, nSims=3000) {
-      let failures = 0;
+    <div class="more-options">
+      <span id="toggleOptions">More Options ▾</span>
+    
+      <div id="optionsPanel" class="options-panel">
+        <div class="input-group">
+          <label for="inflation">Inflation Rate:</label>
+          <div class="input-with-suffix">
+            <input type="number" id="inflation" value="2" autocomplete="off">
+            <span class="input-suffix">%</span>
+          </div>
+        </div> 
+        
+        <div class="input-group">
+          <label for="meanReturn">Mean Return:</label>
+          <div class="input-with-suffix">
+            <input type="number" id="meanReturn" value="8" autocomplete="off">
+            <span class="input-suffix">%</span>
+          </div>
+        </div>
+      
+        <div class="input-group">
+          <label for="stdDev">Standard Deviation:</label>
+          <div class="input-with-suffix">
+            <input type="number" id="stdDev" value="15" autocomplete="off">
+            <span class="input-suffix">%</span>
+          </div>
+        </div>
 
-      for (let i = 0; i < nSims; i++) {
-        let principal = 1_000_000;
-        let w = withdrawal;
+      </div>
+    </div>
+    
+    <div class="centered">
+      <button id="runBtn">Run</button>
+      <p id="result"></p>
+    </div>
+  </div>
 
-        for (let year = 0; year < 30; year++) {
-          const r = 0.08 + 0.18 * randn(); // random return
-          principal = principal * (1 + r) - w;
+  <section class="about-section">
+    <h2>About</h2>
+    <p>
+      This calculator estimates
+       the probability that your savings will not run out for the duration of your
+       retirement. It is made from the following assumptions:
+    </p>
 
-          if (principal <= 0) {
-            failures++;
-            break;
-          }
+    <p>
+      - Your savings are invested into something like the stock market, and the annual return on investment
+      is a normally distributed random variable (it follows a bell curve). Under "More Options" you can change the mean 
+      and standard deviation of these returns.
 
-          w *= 1.02; // inflation adjustment
-        }
-      }
+      <br>
+      <br>
 
-      return (1 - failures / nSims) * 100;
-    }
+      - Each year you will make one annual withdrawal. This withdrawal amount will increase every year
+      proportional to the inflation rate. In this simulator, the inflation rate will remain constant
+      every year. You can modify the inflation rate under "More Options".
 
-    async function runSimulation() {
-      const resultEl = document.getElementById("result");
-      resultEl.textContent = "Running...";
+      <br>
+      <br>
 
-      await new Promise(r => setTimeout(r, 10)); // ensures UI updates
+      - A "successful retirement" is one where your savings remain greater than $0 for every year of
+      your retirement. This simulator runs 10,000 retirement cycles with the parameters you give it,
+      and the resulting "Success Rate" is the total successful cycles divided by the total cycles.
 
-      const withdrawal = Number(document.getElementById("withdrawal").value);
-      const successRate = monteCarlo(withdrawal);
+      <br>
+      <br>
 
-      resultEl.textContent = `Success Rate: ${successRate.toFixed(2)}%`;
-    }
-  </script>
+      Every time you click "Run", it runs a new simulation even when nothing else is changed.
+      This is why it gives slightly different results each time you click. 
+
+      <br>
+      <br>
+
+      Not satisfied with the way this simulator is designed? Then build your own! Below is the
+      basic underlying code (in Python) used to make it.
+    </p>
+
+  </section>
+
+  <!-- Python Code Section -->
+<section class="code-section">
+  <h2>Python Code</h2>
+  <pre><code>
+import numpy as np
+def MonteCarlo():
+    inflation = .02
+    failures = 0
+    principal = 1_000_000
+    withdrawal = 30_000
+    years = 30
+
+    for i in range(10_000):
+        p = principal
+        for j in range(years):
+            r = np.random.normal(loc=0.08, scale=0.15) #return on investment
+            if j == 0:
+                w = withdrawal
+            else:
+                w *= (1+inflation)
+            p = p * (1+r) - w
+            if p <= 0:
+                failures+=1
+                break
+    result = (1 - (failures/10_000)) * 100
+    print(f"Success rate: {result:.2f}%")
+    return result
+  </code></pre>
+</section>
+
+
+  <script src="script.js"></script>
 </body>
 </html>
