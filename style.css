@@ -1,0 +1,206 @@
+input {
+    box-sizing: border-box;
+  }
+  
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    min-height: 100vh;
+    padding: 40px 20px;
+    text-align: center;
+    background: linear-gradient(90deg, #4a4a4a, #2f2f2f, #4a4a4a);
+    color: #f0f0f0;
+  }
+  
+  /* Header */
+  h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  label {
+    font-size: 1.2rem;
+    margin-right: 10px;
+  }
+  
+  input {
+    font-size: 1.1rem;
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid rgba(255,255,255,0.4);
+    background-color: rgba(40, 40, 40, 0.9);
+    color: #f0f0f0;
+    text-align: right;
+    margin-bottom: 15px;
+  }  
+  
+  input:focus {
+    outline: none;
+    border-color: #66a3e6;
+    box-shadow: 0 0 10px rgba(102, 163, 230, 0.5);
+  }
+  
+  button {
+    font-size: 1.2rem;
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: none;
+    background-color: #66a3e6;
+    color: #fff;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+  
+  button:hover {
+    background-color: #4d83c6;
+  }
+  
+  #result {
+    font-size: 1.5rem;
+    margin-top: 20px;
+    /* Remove the box styling */
+    padding: 0;                   /* remove padding */
+    border-radius: 0;             /* remove rounded corners */
+    background-color: transparent; /* make background transparent */
+    display: inline-block;        /* keep it centered */
+    min-width: auto;              /* remove fixed width */
+  }  
+  
+  .input-group {
+    display: flex;
+    align-items: center; /* vertically centers label and input */
+    justify-content: center; /* keeps the whole group centered */
+    margin-bottom: 20px;
+  }
+  
+  .input-group label {
+    display: inline-block;
+    width: 260px; 
+    text-align: right;
+    margin-right: 10px;
+    font-size: 1.2rem;
+    white-space: nowrap;
+    line-height: 2.2rem; /* match roughly the input height */
+    position: relative;
+    top: 0px; /* move label text slightly up */
+  }  
+  
+  .simulator-container {
+    max-width: 750px;
+    margin: 0 auto;
+    background-color: rgba(30, 30, 30, 0.85);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(255,255,255,0.2);
+  }
+  
+  /* Center the button and result */
+  .centered {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-top: 15px;
+  }
+
+  .more-options {
+    margin-top: 10px;
+    margin-bottom: 20px;
+  }
+  
+  #toggleOptions {
+    cursor: pointer;
+    color: #66a3e6;
+    font-size: 1.1rem;
+    user-select: none;
+  }
+  
+  #toggleOptions:hover {
+    text-decoration: underline;
+  }
+  
+  .options-panel {
+    margin-top: 15px;
+    display: none; /* hidden by default */
+  }
+  /* Remove number input arrows (spinners) */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.input-with-suffix {
+    display: inline-flex;
+    align-items: center;
+  }
+  
+  .input-with-suffix input {
+    text-align: right;
+    font-size: 1.1rem;
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid rgba(255,255,255,0.4);
+    background-color: rgba(40, 40, 40, 0.9);
+    color: #f0f0f0;
+    width: 160px; /* same width for all inputs */
+    margin-bottom: 0;
+  }
+  
+  .input-suffix {
+    margin-left: 8px; /* space between input and unit */
+    font-size: 1rem;
+    color: rgba(240, 240, 240, 0.7);
+    width: 40px; /* optional: ensures consistent spacing */
+    text-align: left; /* suffix always at left of its box */
+  }
+  
+  .about-section {
+    max-width: 1000px;
+    margin: 30px auto 50px auto;
+    text-align: left;
+    color: #f0f0f0;
+  }
+  
+  .about-section h2 {
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 15px;
+  }
+  
+  .about-section p {
+    font-size: 1.5rem;
+    line-height: 2rem;
+    max-width: 805px;       /* limits line length */
+    margin: 0 auto;         /* centers the paragraph */
+    text-align: left;       /* avoids big gaps between words */
+    margin-bottom: 20px; /* space between paragraphs */
+ }
+
+
+  .code-section {
+    max-width: 750px;
+    margin: 30px auto 50px auto;
+    text-align: left;
+    color: #f0f0f0;
+    background-color: rgba(30, 30, 30, 0.9);
+    padding: 20px 25px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(255,255,255,0.1);
+    overflow-x: auto;
+    
+  }
+  
+  .code-section h2 {
+    text-align: center;
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+  }
+  
+  .code-section pre {
+    font-size: 1rem;
+    line-height: 1.5rem;
+    white-space: pre-wrap; /* wraps long lines */
+    word-wrap: break-word;
+  }  
+    
