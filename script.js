@@ -1,4 +1,3 @@
-// Format input with commas but allow empty string
 const toggle = document.getElementById("toggleOptions");
 const panel = document.getElementById("optionsPanel");
 
@@ -10,13 +9,23 @@ toggle.addEventListener("click", () => {
 
 
 function formatNumberInput(input) {
-    let value = input.value.replace(/\D/g, '');
-    if (value === '') {
-      input.value = '';
-    } else {
-      input.value = Number(value).toLocaleString();
-    }
+  let selectionStart = input.selectionStart;
+  const prevValue = input.value;
+  const prevCommasBeforeCursor = (prevValue.slice(0, selectionStart).match(/,/g) || []).length;
+  const raw = prevValue.replace(/[^\d]/g, '');
+  if (raw === '') {
+    input.value = '';
+    return;
   }
+  const formatted = raw.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+
+  input.value = formatted;
+  const newCommasBeforeCursor = (formatted.slice(0, selectionStart).match(/,/g) || []).length;
+
+  selectionStart += newCommasBeforeCursor - prevCommasBeforeCursor;
+
+  input.setSelectionRange(selectionStart, selectionStart);
+}
   
   document.getElementById("principal").addEventListener("input", function() {
     formatNumberInput(this);
@@ -26,7 +35,6 @@ function formatNumberInput(input) {
     formatNumberInput(this);
   });
   
-  // Run button click
   document.getElementById("runBtn").addEventListener("click", run);
   
   function run() {
@@ -58,14 +66,8 @@ function formatNumberInput(input) {
         alert("Years must be positive!");
         return;
       }
-      
-
-
-
     const meanReturn = Number(document.getElementById("meanReturn").value) / 100;
     const stdDev = Number(document.getElementById("stdDev").value) / 100;
-
-  
     let failures = 0;
   
     for (let i = 0; i < simulations; i++) {
@@ -88,7 +90,6 @@ function formatNumberInput(input) {
       `Success Rate: ${successRate.toFixed(2)}%`;
   }
   
-  // Box-Muller transform for normally distributed numbers
   function randomNormal(mean = 0, stdDev = 1) {
     let u = 0, v = 0;
     while (u === 0) u = Math.random();
